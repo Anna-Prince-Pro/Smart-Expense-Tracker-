@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reports</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { background:#121212; color:white; text-align:center; }
+.card { background:#1e1e1e; padding:20px; margin:40px auto; width:60%; }
+</style>
+</head>
+<body>
+
+<h2>📊 Reports</h2>
+<a href="/">Back</a>
+
+<div class="card">
+<canvas id="chart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: {{ labels | safe }},
+        datasets: [{
+            data: {{ values | safe }}
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #121212;
+            color: white;
+            font-family: Arial;
+        }
+
+        .container {
+            width: 95%;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar a {
+            color: #ccc;
+            margin-left: 10px;
+            text-decoration: none;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        input {
+            background: #2a2a2a;
+            padding: 10px;
+            border: none;
+            color: white;
+            margin: 5px;
+            width: 90%;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #667eea;
+            padding: 10px;
+            border: none;
+            color: white;
+            border-radius: 6px;
+        }
+
+        .flash {
+            background: #ff4d4d;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .insight-box {
+            margin-top: 10px;
+            padding: 15px;
+            background: #1e1e1e;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+        }
+
+        tr:nth-child(even) {
+            background: #1a1a1a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 🔔 FLASH (budget alert) -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash">
+            {% for msg in messages %}
+                <p>{{ msg }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- 🔝 TOP -->
+    <div class="topbar">
+        <h2>Welcome, {{ name }} 👋</h2>
+        <div>
+            <a href="/reports">📊 Reports</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- 🧠 SMART PANEL -->
+    <div class="insight-box">
+        <h3>🧠 Insights</h3>
+        <p>{{ insight }}</p>
+        <p style="color:#aaa;">{{ suggestion }}</p>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+        <div class="card">
+            <h3>Add Expense</h3>
+            <form method="POST">
+                <input name="title" placeholder="Title" required>
+                <input name="amount" placeholder="Amount" required>
+                <input name="category" placeholder="Category" required>
+                <button>Add</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Total</h3>
+            <h1>₹ {{ total }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>This Month</h3>
+            <h1>₹ {{ monthly_total }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Set Budget</h3>
+            <form method="POST" action="/set_budget">
+                <input name="budget" placeholder="Enter budget" required>
+                <button>Save</button>
+            </form>
+            <p>Current: ₹ {{ budget }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Chart</h3>
+            <canvas id="chart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+        <h3>Expenses</h3>
+
+        <table border="1">
+            <tr>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for exp in expenses %}
+            <tr>
+                <td>{{ exp.title }}</td>
+                <td>{{ exp.amount }}</td>
+                <td>{{ exp.category }}</td>
+                <td>{{ exp.date }}</td>
+                <td>
+                    <a href="/edit/{{ exp._id }}" style="color:lightblue;">Edit</a> |
+                    <a href="/delete/{{ exp._id }}" style="color:red;">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</div>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type: "pie",
+    data: {
+        labels: {{ labels | safe }},
+        datasets: [{
+            data: {{ values | safe }}
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

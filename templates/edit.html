@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit</title>
+<style>
+body { background:#121212; color:white; text-align:center; }
+.card { background:#1e1e1e; padding:20px; margin:100px auto; width:300px; }
+input { width:90%; padding:10px; margin:10px; background:#2a2a2a; color:white; border:none; }
+button { padding:10px; background:#667eea; color:white; border:none; }
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Edit Expense</h2>
+<form method="POST">
+<input name="title" value="{{ exp.title }}">
+<input name="amount" value="{{ exp.amount }}">
+<input name="category" value="{{ exp.category }}">
+<button>Update</button>
+</form>
+</div>
+</body>
+</html>

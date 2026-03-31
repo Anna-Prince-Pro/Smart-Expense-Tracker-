@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c") no-repeat center;
+    background-size: cover;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.7);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(30,30,30,0.9);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    width: 300px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    background: #2a2a2a;
+    border: none;
+    color: white;
+}
+
+button {
+    width: 95%;
+    padding: 10px;
+    background: #667eea;
+    border: none;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="card">
+
+<h2>Signup</h2>
+
+<form method="POST">
+<input name="name" placeholder="Full Name" required>
+<input name="age" placeholder="Age" required>
+<input name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>Signup</button>
+</form>
+
+<p><a href="/login">Already have account?</a></p>
+
+</div>
+
+</div>
+</body>
+</html>
